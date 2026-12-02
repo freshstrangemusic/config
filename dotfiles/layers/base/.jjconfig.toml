@@ -11,6 +11,19 @@ all = ["log", "-r", "all()"]
 descmany = ["describe", "--config", "templates.draft_commit_description='description'"]
 ba = ["bookmark", "advance"]
 push-stack = ["git", "push", "-c", "to_push()"]
+pr-stack = ["util", "exec", "--", "bash", "-c", """
+set -euo pipefail
+
+readarray -t BOOKMARKS < <(jj log --reversed -r "to_push()" -T 'self.local_bookmarks().filter(|b| b.name().starts_with("freshstrangemusic/push-")) ++ "\n"' --no-graph)
+BOOKMARKS+=("${JJ_LOG[@]}")
+
+BASE_BOOKMARK=main
+for BOOKMARK in "${BOOKMARKS[@]}"; do
+    echo "> gh pr create --fill --base ${BASE_BOOKMARK} --head ${BOOKMARK}"
+    gh pr create --fill --base "${BASE_BOOKMARK}" --head "${BOOKMARK}"
+    BASE_BOOKMARK=${BOOKMARK}
+done
+"""]
 
 [revsets]
 bookmark-advance-to = 'closest_pushable(@)'

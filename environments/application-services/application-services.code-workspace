@@ -38,7 +38,7 @@
     "rust-analyzer.server.path": "rust-analyzer-wrapper",
     "rust-analyzer.server.extraEnv": {
       "RUST_ANALYZER_WRAPPER_NIX_FLAKE_PATH": ".",
-    }
+    },
   },
   "tasks": {
     "version": "2.0.0",
