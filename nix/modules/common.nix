@@ -36,6 +36,7 @@
     fish
     flake-updated
     git
+    gh
     gnumake
     jujutsu
     just
